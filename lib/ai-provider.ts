@@ -40,6 +40,9 @@ export type KnownProviderId =
   | "bazaarlink"
   | "dreamprompting"
   | "llm7"
+  | "llmtr"
+  | "gizmo"
+  | "blazeapi"
   | "openai"
   | "openai-compatible";
 
@@ -385,6 +388,33 @@ export const PROVIDER_PRESETS: Record<KnownProviderId, ProviderPreset> = {
     defaultApiKey: "unused",
     notes: "Optional LLM7_API_KEY (anonymous use without a key is possible, Authorization may be set to unused): only turbo-tier models are free; the site no longer publishes free-quota numbers, and the free tier may stop at any time without notice.",
   },
+  llmtr: {
+    id: "llmtr",
+    label: "LLMTR",
+    defaultBaseURL: "https://llmtr.com/v1",
+    defaultPrimaryModel: "qwen/qwen3.8-27b-free",
+    defaultFallbackModel: "nvidia/nemotron-3-ultra-550b-a55b",
+    envApiKeyNames: ["AI_API_KEY", "LLMTR_API_KEY"],
+    notes: "Free tier has a daily quota (exact number not published on official site); new accounts have a lower quota in the first 24 hours; free-tier content may be retained by the provider and used to improve models (third-party relay of vendor wording). Alternates: nvidia/nemotron-3-ultra-550b-a55b, nvidia/nemotron-3.5-super-vl-free.",
+  },
+  gizmo: {
+    id: "gizmo",
+    label: "Gizmo",
+    defaultBaseURL: "https://api.gizmoplatforms.com/api/v1",
+    defaultPrimaryModel: "recursive/flint-v1.0:free",
+    defaultFallbackModel: "recursive/flint-v1.0:free",
+    envApiKeyNames: ["AI_API_KEY", "GIZMO_API_KEY"],
+    notes: "Free accounts get 1,000 free model requests per month (resets on UTC calendar month), 20 RPM; zero-price models do not consume dollar quota; free model list is authoritative via GET /api/v1/models.",
+  },
+  blazeapi: {
+    id: "blazeapi",
+    label: "BlazeAPI",
+    defaultBaseURL: "https://api.blazeapi.org/paid/v1",
+    defaultPrimaryModel: "free/qwen3.8-27b",
+    defaultFallbackModel: "free/gpt-oss-120b",
+    envApiKeyNames: ["AI_API_KEY", "BLAZEAPI_API_KEY"],
+    notes: "Free tier 550,000 tokens per day, 10 RPM, no card binding required, email verification required; the model page also says a balance of at least 550k tokens is required to use free models, and how that relates to the daily free quota is not fully clear. Alternates: free/gpt-oss-120b, free/deepseek-v3.2.",
+  },
   openai: {
     id: "openai",
     label: "OpenAI",
@@ -452,6 +482,9 @@ function normalizeProviderId(raw?: string): KnownProviderId {
   if (value === "bazaarlink") return "bazaarlink";
   if (value === "dreamprompting") return "dreamprompting";
   if (value === "llm7" || value === "llm7.io") return "llm7";
+  if (value === "llmtr") return "llmtr";
+  if (value === "gizmo") return "gizmo";
+  if (value === "blazeapi") return "blazeapi";
   if (value === "openai") return "openai";
   return "openai-compatible";
 }

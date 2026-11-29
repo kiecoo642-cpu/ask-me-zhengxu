@@ -373,6 +373,31 @@ test("支持 2026-11-27/28 新增的可选密钥 Provider（Kilo Gateway 与 LLM
   assert.equal(llm7WithKey.apiKey, "test-llm7-key");
 });
 
+test("支持 2026-11-29 新增的 LLMTR、Gizmo 与 BlazeAPI 预设且默认未激活", () => {
+  const cases = [
+    { id: "llmtr", keyEnv: "LLMTR_API_KEY", baseURL: "https://llmtr.com/v1", primary: "qwen/qwen3.8-27b-free", fallback: "nvidia/nemotron-3-ultra-550b-a55b" },
+    { id: "gizmo", keyEnv: "GIZMO_API_KEY", baseURL: "https://api.gizmoplatforms.com/api/v1", primary: "recursive/flint-v1.0:free", fallback: "recursive/flint-v1.0:free" },
+    { id: "blazeapi", keyEnv: "BLAZEAPI_API_KEY", baseURL: "https://api.blazeapi.org/paid/v1", primary: "free/qwen3.8-27b", fallback: "free/gpt-oss-120b" },
+  ] as const;
+
+  for (const item of cases) {
+    const unconfigured = resolveProviderConfig({ NODE_ENV: "test", AI_PROVIDER: item.id });
+    assert.equal(unconfigured.configured, false);
+
+    const configured = resolveProviderConfig({
+      NODE_ENV: "test",
+      AI_PROVIDER: item.id,
+      [item.keyEnv]: "test-placeholder-key",
+    });
+    assert.equal(configured.presetId, item.id);
+    assert.equal(configured.baseURL, item.baseURL);
+    assert.equal(configured.primaryModel, item.primary);
+    assert.equal(configured.fallbackModel, item.fallback);
+    assert.equal(configured.configured, true);
+  }
+});
+
+
 
 
 

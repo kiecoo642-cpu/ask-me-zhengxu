@@ -397,6 +397,33 @@ test("支持 2026-11-29 新增的 LLMTR、Gizmo 与 BlazeAPI 预设且默认未�
   }
 });
 
+test("支持 2026-11-30 新增的 Synap、Gonka Broker、Moark、Routeway 与 Token Harbor 预设且默认未激活", () => {
+  const cases = [
+    { id: "synap", keyEnv: "SYNAP_API_KEY", baseURL: "https://synap402.com/v1", primary: "qwen3-coder-30b", fallback: "qwen3-coder-30b" },
+    { id: "gonkabroker", keyEnv: "GONKABROKER_API_KEY", baseURL: "https://proxy.gonkabroker.com/v1", primary: "deepseek-ai/DeepSeek-V4-Flash-0731", fallback: "deepseek-ai/DeepSeek-V4-Flash-0731" },
+    { id: "moark", keyEnv: "MOARK_API_KEY", baseURL: "https://api.moark.com/v1", primary: "DeepSeek-R1", fallback: "DeepSeek-R1" },
+    { id: "routeway", keyEnv: "ROUTEWAY_API_KEY", baseURL: "https://api.routeway.ai/v1", primary: "deepseek-v4.1-flash:free", fallback: "minimax-m3.1-flash:free" },
+    { id: "tokenharbor", keyEnv: "TOKENHARBOR_API_KEY", baseURL: "https://tokenharbor.ai/v1", primary: "deepseek-v4.1-flash:free", fallback: "mimo-v2.6-flash:free" },
+  ] as const;
+
+  for (const item of cases) {
+    const unconfigured = resolveProviderConfig({ NODE_ENV: "test", AI_PROVIDER: item.id });
+    assert.equal(unconfigured.configured, false);
+
+    const configured = resolveProviderConfig({
+      NODE_ENV: "test",
+      AI_PROVIDER: item.id,
+      [item.keyEnv]: "test-placeholder-key",
+    });
+    assert.equal(configured.presetId, item.id);
+    assert.equal(configured.baseURL, item.baseURL);
+    assert.equal(configured.primaryModel, item.primary);
+    assert.equal(configured.fallbackModel, item.fallback);
+    assert.equal(configured.configured, true);
+  }
+});
+
+
 
 
 

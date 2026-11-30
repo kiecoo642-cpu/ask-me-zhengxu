@@ -43,6 +43,11 @@ export type KnownProviderId =
   | "llmtr"
   | "gizmo"
   | "blazeapi"
+  | "synap"
+  | "gonkabroker"
+  | "moark"
+  | "routeway"
+  | "tokenharbor"
   | "openai"
   | "openai-compatible";
 
@@ -415,6 +420,51 @@ export const PROVIDER_PRESETS: Record<KnownProviderId, ProviderPreset> = {
     envApiKeyNames: ["AI_API_KEY", "BLAZEAPI_API_KEY"],
     notes: "Free tier 550,000 tokens per day, 10 RPM, no card binding required, email verification required; the model page also says a balance of at least 550k tokens is required to use free models, and how that relates to the daily free quota is not fully clear. Alternates: free/gpt-oss-120b, free/deepseek-v3.2.",
   },
+  synap: {
+    id: "synap",
+    label: "Synap by Linkrra",
+    defaultBaseURL: "https://synap402.com/v1",
+    defaultPrimaryModel: "qwen3-coder-30b",
+    defaultFallbackModel: "qwen3-coder-30b",
+    envApiKeyNames: ["AI_API_KEY", "SYNAP_API_KEY"],
+    notes: "Free tier is 100,000 tokens/day for the first 7 days after Google sign-in, then 50,000/day, qwen3-coder-30b only, no card, provider does not train on prompts.",
+  },
+  gonkabroker: {
+    id: "gonkabroker",
+    label: "Gonka Broker",
+    defaultBaseURL: "https://proxy.gonkabroker.com/v1",
+    defaultPrimaryModel: "deepseek-ai/DeepSeek-V4-Flash-0731",
+    defaultFallbackModel: "deepseek-ai/DeepSeek-V4-Flash-0731",
+    envApiKeyNames: ["AI_API_KEY", "GONKABROKER_API_KEY"],
+    notes: "Monthly free tier of at least 1M tokens of any catalog model (~1.2M tokens/month for deepseek-ai/DeepSeek-V4-Flash-0731, confirmed via GET /v1/models), renewed on the 1st of each month, no card, free tokens are spent before any paid balance.",
+  },
+  moark: {
+    id: "moark",
+    label: "Moark (Gitee AI)",
+    defaultBaseURL: "https://api.moark.com/v1",
+    defaultPrimaryModel: "DeepSeek-R1",
+    defaultFallbackModel: "DeepSeek-R1",
+    envApiKeyNames: ["AI_API_KEY", "MOARK_API_KEY"],
+    notes: "100 free calls per account per day across Model Square models, Gitee account login required; DeepSeek-R1 is the model used in the official getting-started docs example.",
+  },
+  routeway: {
+    id: "routeway",
+    label: "Routeway",
+    defaultBaseURL: "https://api.routeway.ai/v1",
+    defaultPrimaryModel: "deepseek-v4.1-flash:free",
+    defaultFallbackModel: "minimax-m3.1-flash:free",
+    envApiKeyNames: ["AI_API_KEY", "ROUTEWAY_API_KEY"],
+    notes: "Free Starter tier 200 requests/day (resets 00:00 UTC), :free-suffixed models only, dev/test use only, no SLA, shared low-priority queue, 1 concurrent request; official pages disagree on free RPM (rate-limits page says 5, FAQ says 20).",
+  },
+  tokenharbor: {
+    id: "tokenharbor",
+    label: "Token Harbor",
+    defaultBaseURL: "https://tokenharbor.ai/v1",
+    defaultPrimaryModel: "deepseek-v4.1-flash:free",
+    defaultFallbackModel: "mimo-v2.6-flash:free",
+    envApiKeyNames: ["AI_API_KEY", "TOKENHARBOR_API_KEY"],
+    notes: "Free $0/month plan, free allowance resets on a rolling 7-day period, allowance size not published, 60 RPM, free-route prompts may be retained and used for training per the provider terms.",
+  },
   openai: {
     id: "openai",
     label: "OpenAI",
@@ -485,6 +535,11 @@ function normalizeProviderId(raw?: string): KnownProviderId {
   if (value === "llmtr") return "llmtr";
   if (value === "gizmo") return "gizmo";
   if (value === "blazeapi") return "blazeapi";
+  if (value === "synap") return "synap";
+  if (value === "gonkabroker" || value === "gonka") return "gonkabroker";
+  if (value === "moark" || value === "gitee" || value === "gitee-ai") return "moark";
+  if (value === "routeway") return "routeway";
+  if (value === "tokenharbor" || value === "token-harbor") return "tokenharbor";
   if (value === "openai") return "openai";
   return "openai-compatible";
 }

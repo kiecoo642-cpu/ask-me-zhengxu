@@ -48,6 +48,9 @@ export type KnownProviderId =
   | "moark"
   | "routeway"
   | "tokenharbor"
+  | "nousportal"
+  | "airforce"
+  | "septor"
   | "openai"
   | "openai-compatible";
 
@@ -465,6 +468,33 @@ export const PROVIDER_PRESETS: Record<KnownProviderId, ProviderPreset> = {
     envApiKeyNames: ["AI_API_KEY", "TOKENHARBOR_API_KEY"],
     notes: "Free $0/month plan, free allowance resets on a rolling 7-day period, allowance size not published, 60 RPM, free-route prompts may be retained and used for training per the provider terms.",
   },
+  nousportal: {
+    id: "nousportal",
+    label: "Nous Portal (Nous Research)",
+    defaultBaseURL: "https://inference-api.nousresearch.com/v1",
+    defaultPrimaryModel: "stepfun/step-3.7-flash:free",
+    defaultFallbackModel: "tencent/hy4-flash:free",
+    envApiKeyNames: ["AI_API_KEY", "NOUS_PORTAL_API_KEY"],
+    notes: "Free plan $0, free tier 50 RPM / 500,000 TPM (per official API docs); free models are $0/token; upstage/solar-mini4:free is also free but its models-API entry carries expiration_date 2026-12-03, so do NOT use it as default; official docs say an API key is generated after \"adding credits or starting a plan\" — whether a $0 Free-plan user can get a key without a card is unconfirmed (to-be-verified by user); free-tier prompts may be used for training by default, Privacy Mode disables that.",
+  },
+  airforce: {
+    id: "airforce",
+    label: "Api.Airforce",
+    defaultBaseURL: "https://api.airforce/v1",
+    defaultPrimaryModel: "gpt-oss-20b",
+    defaultFallbackModel: "gpt-oss-120b",
+    envApiKeyNames: ["AI_API_KEY", "AIRFORCE_API_KEY"],
+    notes: "OpenAI-compatible (also Anthropic Messages compatible). Free tier $0, no card required, no subscription; official pages name gpt-oss-20b, gpt-oss-120b, Gemma 3 and GLM-4.7-flash as free models; the free list is curated and rotates — check the official Models page; numeric limits (1 RPM / 1,000 requests/day) are third-party reports only, not on the official site.",
+  },
+  septor: {
+    id: "septor",
+    label: "Septor Labs",
+    defaultBaseURL: "https://api.septorlabs.com/v1",
+    defaultPrimaryModel: "auto",
+    defaultFallbackModel: "auto",
+    envApiKeyNames: ["AI_API_KEY", "SEPTOR_API_KEY"],
+    notes: "Free $0 forever, $1 signup credit (valid 90 days), no card required; free models 50 requests + 250,000 tokens/day; free-tier inference is routed through independent aggregators — do not send sensitive data on the free tier (official wording); no SOC 2 / ISO 27001 certification. Docs say \"use model: auto\" (specific free-model IDs are only listed in the dashboard catalog; GET /v1/models requires a key).",
+  },
   openai: {
     id: "openai",
     label: "OpenAI",
@@ -540,6 +570,9 @@ function normalizeProviderId(raw?: string): KnownProviderId {
   if (value === "moark" || value === "gitee" || value === "gitee-ai") return "moark";
   if (value === "routeway") return "routeway";
   if (value === "tokenharbor" || value === "token-harbor") return "tokenharbor";
+  if (value === "nousportal" || value === "nous-portal" || value === "nous") return "nousportal";
+  if (value === "airforce" || value === "api.airforce") return "airforce";
+  if (value === "septor" || value === "septorlabs") return "septor";
   if (value === "openai") return "openai";
   return "openai-compatible";
 }

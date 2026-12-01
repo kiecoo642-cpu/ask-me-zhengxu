@@ -423,6 +423,31 @@ test("支持 2026-11-30 新增的 Synap、Gonka Broker、Moark、Routeway 与 To
   }
 });
 
+test("支持 2026-12-01 新增的 Nous Portal、Api.Airforce 与 Septor Labs 预设且默认未激活", () => {
+  const cases = [
+    { id: "nousportal", keyEnv: "NOUS_PORTAL_API_KEY", baseURL: "https://inference-api.nousresearch.com/v1", primary: "stepfun/step-3.7-flash:free", fallback: "tencent/hy4-flash:free" },
+    { id: "airforce", keyEnv: "AIRFORCE_API_KEY", baseURL: "https://api.airforce/v1", primary: "gpt-oss-20b", fallback: "gpt-oss-120b" },
+    { id: "septor", keyEnv: "SEPTOR_API_KEY", baseURL: "https://api.septorlabs.com/v1", primary: "auto", fallback: "auto" },
+  ] as const;
+
+  for (const item of cases) {
+    const unconfigured = resolveProviderConfig({ NODE_ENV: "test", AI_PROVIDER: item.id });
+    assert.equal(unconfigured.configured, false);
+
+    const configured = resolveProviderConfig({
+      NODE_ENV: "test",
+      AI_PROVIDER: item.id,
+      [item.keyEnv]: "test-placeholder-key",
+    });
+    assert.equal(configured.presetId, item.id);
+    assert.equal(configured.baseURL, item.baseURL);
+    assert.equal(configured.primaryModel, item.primary);
+    assert.equal(configured.fallbackModel, item.fallback);
+    assert.equal(configured.configured, true);
+  }
+});
+
+
 
 
 
